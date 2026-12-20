@@ -19,6 +19,22 @@
     ]
   }
   </script>
+
+<style id="accessibility-widget-styles">
+  .a11y-launcher{position:fixed;right:18px;bottom:18px;z-index:10000;width:54px;height:54px;border:2px solid #fff;border-radius:50%;background:#25221f;color:#fff;box-shadow:0 4px 18px #0005;font-size:25px;cursor:pointer}
+  .a11y-launcher:focus-visible,.a11y-panel button:focus-visible{outline:3px solid #c78d45;outline-offset:3px}
+  .a11y-panel{position:fixed;right:18px;bottom:82px;z-index:10000;width:min(340px,calc(100vw - 32px));max-height:min(75vh,620px);overflow:auto;padding:20px;border:1px solid #c9b99f;border-radius:16px;background:#fff;color:#292521;box-shadow:0 12px 40px #0004;font:16px/1.5 Arial,sans-serif}
+  .a11y-panel[hidden]{display:none}.a11y-panel h2{margin:0 34px 6px 0;font-size:21px;color:inherit}.a11y-panel p{margin:0 0 14px;font-size:13px;color:inherit}
+  .a11y-panel .a11y-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:inherit;font-size:25px;cursor:pointer}
+  .a11y-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.a11y-panel button:not(.a11y-close){min-height:42px;padding:9px 10px;border:1px solid #8a7965;border-radius:8px;background:#f6f1e9;color:#292521;font:600 14px/1.3 Arial,sans-serif;cursor:pointer}
+  .a11y-panel button[aria-pressed="true"]{background:#292521;color:#fff;border-color:#292521}.a11y-panel .a11y-wide{grid-column:1/-1}
+  html.a11y-contrast,html.a11y-contrast body{background:#000!important;color:#fff!important}html.a11y-contrast body *:not(img):not(video):not(svg):not(path){background-color:#000!important;color:#fff!important;border-color:#ffeb3b!important;box-shadow:none!important}html.a11y-contrast a,html.a11y-contrast button{color:#ffeb3b!important;text-decoration:underline!important}
+  html.a11y-readable,html.a11y-readable body,html.a11y-readable body *{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important}
+  html.a11y-links a{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+  html.a11y-motion *,html.a11y-motion *::before,html.a11y-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  @media(max-width:480px){.a11y-launcher{right:12px;bottom:12px}.a11y-panel{right:12px;bottom:76px}}
+</style>
+
 </head>
 <body>
   <!-- Górny pasek ogłoszeniowy -->
@@ -804,5 +820,44 @@
   <script src="data.js" defer></script>
   <script src="creator3d.js" defer></script>
   <script src="app.js" defer></script>
+
+  <!-- Panel dostępności -->
+  <button type="button" class="a11y-launcher" id="a11yLauncher" aria-label="Otwórz panel dostępności" aria-controls="a11yPanel" aria-expanded="false" title="Ułatwienia dostępu">♿</button>
+  <section class="a11y-panel" id="a11yPanel" aria-labelledby="a11yTitle" role="region" hidden>
+    <button type="button" class="a11y-close" id="a11yClose" aria-label="Zamknij panel dostępności">×</button>
+    <h2 id="a11yTitle">Ułatwienia dostępu</h2>
+    <p>Dostosuj wygląd strony do swoich potrzeb. Ustawienia działają podczas kolejnych odwiedzin na tym urządzeniu.</p>
+    <div class="a11y-controls">
+      <button type="button" id="a11yTextPlus" class="a11y-wide">A+ Powiększ tekst</button>
+      <button type="button" id="a11yTextMinus">A− Zmniejsz tekst</button>
+      <button type="button" id="a11yContrast" aria-pressed="false">Wysoki kontrast</button>
+      <button type="button" id="a11yReadable" aria-pressed="false">Czytelna czcionka</button>
+      <button type="button" id="a11yLinks" aria-pressed="false">Podkreśl linki</button>
+      <button type="button" id="a11yMotion" aria-pressed="false">Ogranicz animacje</button>
+      <button type="button" id="a11ySpeak" class="a11y-wide">🔊 Czytaj treść strony</button>
+      <button type="button" id="a11yStop" class="a11y-wide">Zatrzymaj czytanie</button>
+      <button type="button" id="a11yReset" class="a11y-wide">Przywróć ustawienia</button>
+    </div>
+    <p id="a11yStatus" role="status" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
+  <script>
+  (() => {
+    const root=document.documentElement, panel=document.getElementById('a11yPanel'), launcher=document.getElementById('a11yLauncher');
+    const keys=['contrast','readable','links','motion']; let scale=1;
+    try { const saved=JSON.parse(localStorage.getItem('sd-a11y')||'{}'); scale=Math.min(1.3,Math.max(.9,Number(saved.scale)||1)); root.style.fontSize=(16*scale)+'px'; keys.forEach(k=>{if(saved[k])root.classList.add('a11y-'+k); const b=document.getElementById('a11y'+k[0].toUpperCase()+k.slice(1)); if(b)b.setAttribute('aria-pressed',String(!!saved[k]));}); } catch(e){}
+    const status=document.getElementById('a11yStatus');
+    function save(){try{const data={scale};keys.forEach(k=>data[k]=root.classList.contains('a11y-'+k));localStorage.setItem('sd-a11y',JSON.stringify(data));}catch(e){}}
+    function togglePanel(open){panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));if(open)document.getElementById('a11yClose').focus();else launcher.focus();}
+    launcher.addEventListener('click',()=>togglePanel(panel.hidden));document.getElementById('a11yClose').addEventListener('click',()=>togglePanel(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)togglePanel(false);});
+    function setScale(v){scale=Math.min(1.3,Math.max(.9,v));root.style.fontSize=(16*scale)+'px';save();status.textContent='Rozmiar tekstu: '+Math.round(scale*100)+'%';}
+    document.getElementById('a11yTextPlus').addEventListener('click',()=>setScale(scale+.1));document.getElementById('a11yTextMinus').addEventListener('click',()=>setScale(scale-.1));
+    keys.forEach(k=>{const b=document.getElementById('a11y'+k[0].toUpperCase()+k.slice(1));b.addEventListener('click',()=>{const on=root.classList.toggle('a11y-'+k);b.setAttribute('aria-pressed',String(on));save();status.textContent=on?'Włączono: '+b.textContent:'Wyłączono: '+b.textContent;});});
+    document.getElementById('a11ySpeak').addEventListener('click',()=>{if(!('speechSynthesis'in window)){status.textContent='Odczyt głosowy nie jest obsługiwany w tej przeglądarce.';return;}speechSynthesis.cancel();const main=document.querySelector('main')||document.body;const text=(main.innerText||'').trim().slice(0,12000);const utterance=new SpeechSynthesisUtterance(text);utterance.lang='pl-PL';speechSynthesis.speak(utterance);status.textContent='Czytam treść strony.';});
+    document.getElementById('a11yStop').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();status.textContent='Odczyt zatrzymany.';});
+    document.getElementById('a11yReset').addEventListener('click',()=>{keys.forEach(k=>{root.classList.remove('a11y-'+k);document.getElementById('a11y'+k[0].toUpperCase()+k.slice(1)).setAttribute('aria-pressed','false');});setScale(1);try{localStorage.removeItem('sd-a11y');}catch(e){}status.textContent='Przywrócono ustawienia domyślne.';});
+  })();
+  </script>
+
 </body>
 </html>
