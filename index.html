@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sztuka Dekoracji — Rzemieślnicze dekoracje i Kreator 3D</title>
+  <meta name="description" content="Pracownia ręcznie robionych dekoracji do domu i na wyjątkowe wydarzenia. Zaprojektuj własną kompozycję w interaktywnym Kreatorze 3D i zamów prosto z pracowni.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Górny pasek ogłoszeniowy -->
+  <div class="announcement-bar">
+    <span>Darmowa ubezpieczona dostawa od 500 zł · Każde zamówienie powstaje ręcznie w pracowni w Krakowie</span>
+  </div>
+
+  <!-- Nagłówek -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sztuka Dekoracji — strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M14 4c-3.5 0-5.2 2.4-5.2 5.4 0 3.2 2.2 4.8 2.2 7.2 0 2.5-3.6 4.4-3.6 7.4h13.2c0-3-3.6-4.9-3.6-7.4 0-2.4 2.2-4 2.2-7.2C19.2 6.4 17.5 4 14 4Z"/>
+            <path d="M9.5 19.5h9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Sztuka Dekoracji</span>
+          <span class="brand-sub">Atelier &amp; Studio 3D</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Nawigacja główna">
+        <a href="#kolekcja">Kolekcja</a>
+        <a href="#kreator-3d">Kreator 3D</a>
+        <a href="#jak-to-dziala">Jak to działa</a>
+        <a href="#wydarzenia">Dla wydarzeń</a>
+        <a href="#pracownia">Pracownia</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="Otwórz koszyk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l-1 11.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5L6 8Z"/>
+            <path d="M9.5 8V6a2.5 2.5 0 0 1 5 0v2"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="#kreator-3d" class="btn btn-dark btn-sm header-cta">Zamów w 3D</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Pracownia form przestrzennych · Est. 2021</p>
+          <h1>Rzemiosło formy.<br><em>Twoja dekoracja</em><br>w trzech wymiarach.</h1>
+          <p class="hero-lead">
+            Tworzymy autorskie wazony, misy z trawertynu, mosiężne świeczniki i kompozycje stołowe. Zanim wyślemy zamówienie, zaprojektuj je na żywo w naszym interaktywnym Kreatorze 3D.
+          </p>
+          <div class="hero-actions">
+            <a href="#kreator-3d" class="btn btn-primary btn-lg">
+              <span>Uruchom Kreator 3D</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#kolekcja" class="btn btn-outline btn-lg">Zobacz kolekcję</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>100%</strong>
+              <span>Ręczne wykonanie<br>w Polsce</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <strong>360°</strong>
+              <span>Podgląd 3D i grawer<br>przed zamówieniem</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-item">
+              <strong>5–10 dni</strong>
+              <span>Czas realizacji<br>i bezpieczna wysyłka</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="hero-image-frame">
+            <img src="images/hero-decor.jpg" alt="Ręcznie robiona amfora ceramiczna z trawą pampasową i mosiężnym świecznikiem na plincie z trawertynu">
+            <div class="hero-floating-card">
+              <div class="floating-card-top">
+                <span class="pulse-dot"></span>
+                <span>Projekt live · Kreator 3D</span>
+              </div>
+              <p class="floating-card-title">Amfora Solis · Alabaster</p>
+              <p class="floating-card-meta">Ceramika matowa · 34 × 19 cm · 410 zł</p>
+              <button type="button" class="floating-card-link" data-load-preset="prod-amfora-sol">Otwórz ten projekt w 3D →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pasek wartości -->
+    <section class="trust-strip" aria-label="Atuty pracowni">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">◇</span>
+          <div>
+            <strong>Naturalne surowce</strong>
+            <p>Kamionka, trawertyn, mosiądz, dąb i stabilizowane rośliny</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">△</span>
+          <div>
+            <strong>Konfigurator 3D przy zamówieniu</strong>
+            <p>Obracaj model, zmieniaj światło i sprawdź wymiary przed zakupem</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">○</span>
+          <div>
+            <strong>Grawer i bilecik na prezent</strong>
+            <p>Personalizowana mosiężna tabliczka z Twoją dedykacją</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">□</span>
+          <div>
+            <strong>Bezpieczna przesyłka</strong>
+            <p>Dwuwarstwowe pakowanie ochronne z gwarancją całości</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KREATOR 3D DEKORACJI -->
+    <section class="creator-section" id="kreator-3d">
+      <div class="container">
+        <div class="section-header creator-header reveal">
+          <div>
+            <p class="eyebrow">Interaktywne Studio Zamówień</p>
+            <h2>Kreator 3D Dekoracji</h2>
+            <p class="section-sub">
+              Dobierz formę, materiał, odcień, kompozycję roślinną, podstawę oraz opcjonalny grawer. Obracaj projekt w 360° i zamów dokładnie to, co widzisz na ekranie.
+            </p>
+          </div>
+          <div class="creator-toolbar">
+            <button type="button" class="chip-action" id="randomizeBtn" title="Wylosuj harmonijną kompozycję">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M16 4h-3l-2.5 3.5M4 16h3l6.5-9.5H16m0 0-2-2m2 2-2 2M4 4h3l2.5 3.5M13.5 13.5 16 16m0 0h-3m3 0v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Zainspiruj mnie
+            </button>
+            <button type="button" class="chip-action" id="saveFavBtn" title="Zapisz projekt w przeglądarce">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M5 3.5h10a1 1 0 0 1 1 1V17l-6-3.8L4 17V4.5a1 1 0 0 1 1-1Z" stroke-linejoin="round"/></svg>
+              Zapisz projekt
+            </button>
+            <button type="button" class="chip-action" id="downloadPngBtn" title="Pobierz wizualizację PNG">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M10 3.5v9m0 0 3.5-3.5M10 12.5 6.5 9M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Pobierz PNG
+            </button>
+          </div>
+        </div>
+
+        <div class="creator-workspace">
+          <!-- Lewa kolumna: Scena 3D -->
+          <div class="viewport-column">
+            <div class="viewport-card" id="studio3dWrap">
+              <div class="viewport-canvas-host" id="viewportHost" aria-label="Interaktywny podgląd 3D dekoracji"></div>
+
+              <!-- HUD góra-lewo -->
+              <div class="hud-top-left">
+                <span class="hud-pill hud-title" id="hudModelName">Amfora Klasyczna</span>
+                <span class="hud-pill hud-dims" id="hudDims">34 × 19 cm · 1,6 kg</span>
+              </div>
+
+              <!-- HUD góra-prawo: Światło i podłoże -->
+              <div class="hud-top-right">
+                <div class="hud-segment" role="group" aria-label="Oświetlenie sceny">
+                  <button type="button" class="hud-seg-btn active" data-lighting="studio">Studio</button>
+                  <button type="button" class="hud-seg-btn" data-lighting="galeria">Galeria</button>
+                  <button type="button" class="hud-seg-btn" data-lighting="wieczor">Wieczór</button>
+                </div>
+                <div class="hud-segment" role="group" aria-label="Tło i blat">
+                  <button type="button" class="hud-seg-btn active" data-surface="alabaster">Plinta</button>
+                  <button type="button" class="hud-seg-btn" data-surface="dab">Dąb</button>
+                  <button type="button" class="hud-seg-btn" data-surface="len">Len</button>
+                </div>
+              </div>
+
+              <!-- HUD dół -->
+              <div class="hud-bottom">
+                <div class="hud-hint">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M10 3a7 7 0 1 0 7 7" stroke-linecap="round"/><path d="m14 3 3 0v3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Przeciągnij, aby obrócić · Scroll, aby przybliżyć</span>
+                </div>
+                <div class="camera-dock" role="group" aria-label="Widoki kamery">
+                  <button type="button" class="cam-btn" data-cam="front">Przód</button>
+                  <button type="button" class="cam-btn active" data-cam="iso">Skos</button>
+                  <button type="button" class="cam-btn" data-cam="top">Z góry</button>
+                  <button type="button" class="cam-btn" data-cam="detail">Detal</button>
+                  <button type="button" class="cam-btn icon-only" id="autoRotateBtn" title="Auto-obrót" aria-pressed="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><path d="M16 10a6 6 0 1 1-1.76-4.24M16 4v3.5h-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Szybki podgląd zapisanych konfiguracji -->
+            <div class="saved-projects-bar" id="savedProjectsBar" hidden>
+              <span class="saved-label">Twoje zapisane projekty:</span>
+              <div class="saved-list" id="savedProjectsList"></div>
+            </div>
+          </div>
+
+          <!-- Prawa kolumna: Panel konfiguracji -->
+          <div class="config-panel" aria-label="Panel konfiguracji dekoracji">
+            <div class="config-tabs" role="tablist">
+              <button type="button" class="config-tab active" role="tab" aria-selected="true" data-tab="forma">
+                <span>1</span> Forma
+              </button>
+              <button type="button" class="config-tab" role="tab" aria-selected="false" data-tab="material">
+                <span>2</span> Materiał
+              </button>
+              <button type="button" class="config-tab" role="tab" aria-selected="false" data-tab="dodatki">
+                <span>3</span> Dodatki
+              </button>
+              <button type="button" class="config-tab" role="tab" aria-selected="false" data-tab="grawer">
+                <span>4</span> Grawer
+              </button>
+            </div>
+
+            <div class="config-body">
+              <!-- Krok 1: Forma i rozmiar -->
+              <div class="tab-pane active" id="pane-forma" role="tabpanel">
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Wybierz formę bazową</h3>
+                    <span class="selected-tag" id="tagShape">Amfora Klasyczna</span>
+                  </div>
+                  <div class="shape-grid" id="shapeGrid"></div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Rozmiar i proporcje</h3>
+                    <span class="selected-tag" id="tagSize">M · 34 × 19 cm</span>
+                  </div>
+                  <div class="size-grid" id="sizeGrid"></div>
+                </div>
+
+                <button type="button" class="step-next-btn" data-next-tab="material">
+                  Dalej: Materiał i kolor →
+                </button>
+              </div>
+
+              <!-- Krok 2: Materiał i kolor -->
+              <div class="tab-pane" id="pane-material" role="tabpanel">
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Surowiec i wykończenie</h3>
+                    <span class="selected-tag" id="tagMaterial">Ceramika matowa</span>
+                  </div>
+                  <div class="material-grid" id="materialGrid"></div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Paleta pracowni</h3>
+                    <span class="selected-tag" id="tagColor">Alabaster</span>
+                  </div>
+                  <div class="color-row" id="colorGrid"></div>
+                  <label class="custom-color-row">
+                    <span>Lub wybierz dowolny odcień:</span>
+                    <input type="color" id="customColorInput" value="#EDE6DA" aria-label="Własny kolor dekoracji">
+                  </label>
+                </div>
+
+                <div class="step-nav-row">
+                  <button type="button" class="step-prev-btn" data-next-tab="forma">← Wstecz</button>
+                  <button type="button" class="step-next-btn" data-next-tab="dodatki">Dalej: Dodatki →</button>
+                </div>
+              </div>
+
+              <!-- Krok 3: Dodatki i podstawa -->
+              <div class="tab-pane" id="pane-dodatki" role="tabpanel">
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Kompozycja i dodatki 3D</h3>
+                    <span class="selected-tag" id="tagAddon">Trawa pampasowa</span>
+                  </div>
+                  <div class="option-list" id="addonGrid"></div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Podstawa lub taca</h3>
+                    <span class="selected-tag" id="tagPedestal">Bez podstawy</span>
+                  </div>
+                  <div class="pedestal-grid" id="pedestalGrid"></div>
+                </div>
+
+                <div class="step-nav-row">
+                  <button type="button" class="step-prev-btn" data-next-tab="material">← Wstecz</button>
+                  <button type="button" class="step-next-btn" data-next-tab="grawer">Dalej: Grawer →</button>
+                </div>
+              </div>
+
+              <!-- Krok 4: Grawer i podsumowanie -->
+              <div class="tab-pane" id="pane-grawer" role="tabpanel">
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Mosiężna tabliczka z grawerem</h3>
+                    <span class="selected-tag" id="tagEngraving">Opcjonalnie (+45 zł)</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="engravingInput"
+                    class="text-input"
+                    maxlength="24"
+                    placeholder="np. Anna & Michał · 2026"
+                    autocomplete="off"
+                  >
+                  <p class="field-hint">Tekst pojawi się na żywo na mosiężnej tabliczce przed modelem 3D (maks. 24 znaki).</p>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-heading">
+                    <h3>Podsumowanie Twojego projektu</h3>
+                  </div>
+                  <dl class="spec-summary" id="creatorSpecSummary"></dl>
+                </div>
+
+                <div class="step-nav-row">
+                  <button type="button" class="step-prev-btn" data-next-tab="dodatki">← Wstecz</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stały pasek wyceny i zamówienia -->
+            <div class="config-footer">
+              <div class="price-row">
+                <div>
+                  <span class="price-caption">Szacowana cena brutto</span>
+                  <div class="price-value" id="creatorPrice">315 zł</div>
+                </div>
+                <div class="lead-badge">
+                  <span>Realizacja</span>
+                  <strong id="creatorLead">5–8 dni</strong>
+                </div>
+              </div>
+              <div class="config-cta-row">
+                <button type="button" class="btn btn-outline" id="addCustomToCartBtn">Dodaj do koszyka</button>
+                <button type="button" class="btn btn-primary" id="orderCustomNowBtn">Zamów ten projekt 3D</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kolekcja gotowych projektów -->
+    <section class="collection-section" id="kolekcja">
+      <div class="container">
+        <div class="section-header split-header reveal">
+          <div>
+            <p class="eyebrow">Wyselekcjonowane projekty pracowni</p>
+            <h2>Kolekcja Sztuka Dekoracji</h2>
+            <p class="section-sub">
+              Każdą propozycję możesz dodać od razu do koszyka lub wczytać jednym kliknięciem do Kreatora 3D, aby zmienić kolor, materiał lub grawer.
+            </p>
+          </div>
+          <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filtruj kolekcję">
+            <button type="button" class="filter-pill active" data-category="all">Wszystkie</button>
+            <button type="button" class="filter-pill" data-category="wazony">Wazony</button>
+            <button type="button" class="filter-pill" data-category="swieczniki">Świeczniki</button>
+            <button type="button" class="filter-pill" data-category="kompozycje">Kompozycje</button>
+            <button type="button" class="filter-pill" data-category="zestawy">Zestawy</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Jak to działa -->
+    <section class="process-section" id="jak-to-dziala">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="eyebrow">Od szkicu do wnętrza</p>
+          <h2>Jak powstaje Twoje zamówienie</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3>Projektujesz w 3D</h3>
+            <p>Wybierasz formę, fakturę, odcień i dodatki roślinne. Obracasz model, testujesz światło dzienne oraz wieczorne i dodajesz grawer.</p>
+          </article>
+          <article class="process-step reveal">
+            <span class="step-num">02</span>
+            <h3>Ręcznie tworzymy</h3>
+            <p>Na podstawie specyfikacji 3D nasi ceramicy i stolarze odlewają, szkliwią lub toczą Twój egzemplarz i dobierają kompozycję.</p>
+          </article>
+          <article class="process-step reveal">
+            <span class="step-num">03</span>
+            <h3>Bezpiecznie dostarczamy</h3>
+            <p>Każdą rzeźbę pakujemy w ekologiczny karton z wypełnieniem ochronnym i dołączamy kartę pielęgnacji oraz bilecik prezentowy.</p>
+          </article>
+        </div>
+
+        <div class="editorial-banner reveal">
+          <div class="editorial-banner-img">
+            <img src="images/collection-stilllife.jpg" alt="Kolekcja rzeźbiarskich naczyń z terakoty i porcelany szałwiowej obok szklanego klosza i tacy orzechowej">
+          </div>
+          <div class="editorial-banner-copy">
+            <p class="eyebrow">Limitowane serie</p>
+            <h3>Każdy egzemplarz ma unikalną fakturę</h3>
+            <p>Nie pracujemy na masowych odlewach z plastiku. Subtelne różnice w ułożeniu żyłek trawertynu czy odcieniu wypalanej gliny są podpisem ręcznej pracy i sprawiają, że Twoja dekoracja jest jedyna w swoim rodzaju.</p>
+            <a href="#kreator-3d" class="text-link">Stwórz unikatową wersję w 3D →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wydarzenia, śluby i przestrzenie -->
+    <section class="events-section" id="wydarzenia">
+      <div class="container events-grid">
+        <div class="events-media reveal">
+          <img src="images/events-table.jpg" alt="Nakrycie stołu weselnego z trawertynowymi misami, świecami stożkowymi w mosiężnych świecznikach i gałązkami eukaliptusa">
+        </div>
+        <div class="events-copy reveal">
+          <p class="eyebrow">Wesela · Restauracje · Architekci wnętrz</p>
+          <h2>Scenografia stołu i zestawienia na zamówienie</h2>
+          <p>
+            Przygotowujemy spójne serie dekoracji od 5 do 120 sztuk — od kameralnych kolacji i ślubów po butikowe hotele i pracownie architektoniczne. Zaprojektuj prototyp w Kreatorze 3D i poproś o wycenę serii.
+          </p>
+          <ul class="check-list">
+            <li>Rabaty ilościowe od 6 jednakowych lub spójnych sztuk</li>
+            <li>Możliwość graweru daty wydarzenia, inicjałów lub logo</li>
+            <li>Próbki materiałów wysyłamy kurierem w 48 godzin</li>
+          </ul>
+
+          <form class="inquiry-form" id="inquiryForm">
+            <div class="form-row-2">
+              <input type="text" name="name" placeholder="Imię i nazwisko / firma" required>
+              <input type="email" name="email" placeholder="Adres e-mail" required>
+            </div>
+            <div class="form-row-2">
+              <input type="number" name="qty" min="1" placeholder="Szacowana liczba sztuk">
+              <input type="date" name="date" aria-label="Planowana data wydarzenia">
+            </div>
+            <textarea name="message" rows="2" placeholder="Opisz krótko stylistykę wydarzenia lub wnętrza..."></textarea>
+            <button type="submit" class="btn btn-dark">Wyślij zapytanie o realizację</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- O pracowni -->
+    <section class="studio-section" id="pracownia">
+      <div class="container studio-grid">
+        <div class="studio-copy reveal">
+          <p class="eyebrow">O pracowni</p>
+          <h2>Ciche piękno codziennych przedmiotów</h2>
+          <p>
+            Sztuka Dekoracji narodziła się w krakowskiej pracowni z połączenia klasycznego rzemiosła ceramicznego i współczesnego projektowania 3D. Wierzymy, że dobrze zaprojektowana dekoracja potrafi uspokoić przestrzeń, złapać poranne światło i zostać z Tobą na lata.
+          </p>
+          <p>
+            Dlatego zanim glina trafi do pieca, a mosiądz pod szczotkę, oddajemy Ci narzędzie, w którym możesz świadomie dopracować każdy detal — bez zgadywania i bez kompromisów.
+          </p>
+          <div class="studio-stats">
+            <div>
+              <strong>1 840+</strong>
+              <span>zrealizowanych projektów 3D</span>
+            </div>
+            <div>
+              <strong>4,9 / 5</strong>
+              <span>średnia ocen klientów</span>
+            </div>
+            <div>
+              <strong>12</strong>
+              <span>naturalnych surowców</span>
+            </div>
+          </div>
+        </div>
+        <div class="studio-media reveal">
+          <img src="images/artisan-studio.jpg" alt="Dłonie ceramiczki kształtującej ryflowany wazon na drewnianym stole w jasnej pracowni">
+        </div>
+      </div>
+    </section>
+
+    <!-- Opinie -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="eyebrow">Głosy klientów</p>
+          <h2>W domach, pracowniach i na wyjątkowych stołach</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stopka -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-title footer-logo">Sztuka Dekoracji</div>
+        <p>Autorska pracownia dekoracji przestrzennych z interaktywnym Kreatorem 3D. Tworzymy ręcznie w Krakowie dla wnętrz i wydarzeń w całej Polsce.</p>
+        <p class="footer-meta">ul. Kazimierza Wielkiego 48, 30-074 Kraków<br>wt–sob 10:00–18:00 · pracownia@sztukadekoracji.pl</p>
+      </div>
+      <div>
+        <h4>Nawigacja</h4>
+        <ul>
+          <li><a href="#kreator-3d">Kreator 3D</a></li>
+          <li><a href="#kolekcja">Kolekcja</a></li>
+          <li><a href="#jak-to-dziala">Jak to działa</a></li>
+          <li><a href="#wydarzenia">Dla wydarzeń</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informacje</h4>
+        <ul>
+          <li><a href="#kreator-3d">Personalizacja i grawer</a></li>
+          <li><a href="#jak-to-dziala">Wysyłka i pakowanie</a></li>
+          <li><a href="#wydarzenia">Współpraca B2B</a></li>
+          <li><a href="#pracownia">Kontakt z pracownią</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dziennik pracowni</h4>
+        <p class="newsletter-desc">Nowe limitowane formy i sezonowe odcienie raz w miesiącu — bez spamu.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Twój adres e-mail" required>
+          <button type="submit" aria-label="Zapisz się">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Sztuka Dekoracji. Wszelkie prawa zastrzeżone.</span>
+      <span>Projekt demonstracyjny z interaktywnym Kreatorem 3D</span>
+    </div>
+  </footer>
+
+  <!-- Szuflada koszyka -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Koszyk zakupowy" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Twój koszyk</h3>
+        <span class="drawer-subtitle" id="cartSubtitle">0 produktów</span>
+      </div>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Zamknij koszyk">×</button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgressWrap">
+      <p id="shippingProgressText">Dodaj produkty za 500 zł, aby otrzymać darmową dostawę.</p>
+      <div class="progress-track"><div class="progress-bar" id="shippingProgressBar"></div></div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>Dostawa</span>
+        <span id="cartShipping">24 zł</span>
+      </div>
+      <div class="summary-line total">
+        <span>Razem do zapłaty</span>
+        <strong id="cartSubtotal">0 zł</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutFromCartBtn">Przejdź do zamówienia</button>
+      <button type="button" class="btn btn-outline btn-block" id="continueShoppingBtn">Wróć do kreatora</button>
+    </div>
+  </aside>
+
+  <!-- Modal finalizacji zamówienia -->
+  <div class="modal-backdrop" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <button type="button" class="close-btn modal-close" id="closeCheckoutBtn" aria-label="Zamknij formularz zamówienia">×</button>
+
+      <!-- Stan 1: Formularz -->
+      <div id="checkoutFormView">
+        <div class="modal-header">
+          <p class="eyebrow">Finalizacja zamówienia</p>
+          <h3 id="checkoutTitle">Potwierdź swój projekt</h3>
+        </div>
+
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkoutForm" novalidate>
+            <div class="form-section">
+              <h4>1. Dane zamawiającego</h4>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>Imię i nazwisko *</span>
+                  <input type="text" name="fullName" required placeholder="Jan Kowalski">
+                </label>
+                <label class="field">
+                  <span>Telefon *</span>
+                  <input type="tel" name="phone" required placeholder="+48 500 000 000">
+                </label>
+              </div>
+              <label class="field">
+                <span>Adres e-mail *</span>
+                <input type="email" name="email" required placeholder="jan@example.pl">
+              </label>
+            </div>
+
+            <div class="form-section">
+              <h4>2. Sposób dostawy</h4>
+              <div class="radio-cards" id="deliveryOptions">
+                <label class="radio-card active">
+                  <input type="radio" name="delivery" value="kurier" checked>
+                  <div>
+                    <strong>Kurier ubezpieczony</strong>
+                    <span>24 zł (darmowa od 500 zł)</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="paczkomat">
+                  <div>
+                    <strong>Paczkomat InPost</strong>
+                    <span>18 zł (darmowa od 500 zł)</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="delivery" value="odbior">
+                  <div>
+                    <strong>Odbiór w pracowni</strong>
+                    <span>Kraków · 0 zł</span>
+                  </div>
+                </label>
+              </div>
+
+              <div id="addressFields">
+                <label class="field">
+                  <span id="addressLabel">Ulica i numer domu / mieszkania *</span>
+                  <input type="text" name="address" placeholder="ul. Przykładowa 12/4">
+                </label>
+                <div class="form-row-2">
+                  <label class="field">
+                    <span>Kod pocztowy *</span>
+                    <input type="text" name="postalCode" placeholder="30-001">
+                  </label>
+                  <label class="field">
+                    <span>Miasto *</span>
+                    <input type="text" name="city" placeholder="Kraków">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4>3. Płatność i bilecik</h4>
+              <div class="payment-pills" id="paymentOptions">
+                <label class="payment-pill active">
+                  <input type="radio" name="payment" value="BLIK" checked>
+                  <span>BLIK</span>
+                </label>
+                <label class="payment-pill">
+                  <input type="radio" name="payment" value="Karta płatnicza">
+                  <span>Karta</span>
+                </label>
+                <label class="payment-pill">
+                  <input type="radio" name="payment" value="Przelew tradycyjny">
+                  <span>Przelew</span>
+                </label>
+              </div>
+              <label class="field">
+                <span>Wiadomość na bilecik / uwagi dla pracowni</span>
+                <textarea name="note" rows="2" placeholder="np. Zamówienie na prezent, proszę o zapakowanie w bibułę..."></textarea>
+              </label>
+            </div>
+
+            <div class="checkout-error" id="checkoutError" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitOrderBtn">
+              Złóż zamówienie · <span id="checkoutSubmitPrice">0 zł</span>
+            </button>
+            <p class="demo-note">To jest interaktywna demonstracja — żadna płatność nie zostanie pobrana.</p>
+          </form>
+
+          <aside class="checkout-summary">
+            <h4>Twoje zamówienie</h4>
+            <div class="checkout-items-list" id="checkoutItemsList"></div>
+            <div class="checkout-totals">
+              <div class="summary-line"><span>Produkty</span><span id="checkoutProductsTotal">0 zł</span></div>
+              <div class="summary-line"><span>Dostawa</span><span id="checkoutDeliveryTotal">0 zł</span></div>
+              <div class="summary-line total"><span>Do zapłaty</span><strong id="checkoutGrandTotal">0 zł</strong></div>
+            </div>
+            <div class="checkout-guarantee">
+              <strong>Gwarancja zgodności z projektem 3D</strong>
+              <p>Przed wysyłką otrzymasz zdjęcie gotowej dekoracji z pracowni do akceptacji.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Stan 2: Potwierdzenie -->
+      <div id="checkoutSuccessView" hidden>
+        <div class="success-panel">
+          <div class="success-badge" aria-hidden="true">✓</div>
+          <p class="eyebrow">Zamówienie przyjęte (demo)</p>
+          <h3>Dziękujemy za projekt w Sztuce Dekoracji</h3>
+          <p class="success-sub">
+            Numer Twojego zamówienia: <strong id="confirmedOrderId">SD-2026-0000</strong><br>
+            Szacowany czas realizacji: <strong id="confirmedLead">5–8 dni roboczych</strong>
+          </p>
+          <div class="success-preview" id="confirmedItems"></div>
+          <div class="success-actions">
+            <button type="button" class="btn btn-outline" id="copyOrderSummaryBtn">Kopiuj specyfikację 3D</button>
+            <button type="button" class="btn btn-primary" id="finishOrderBtn">Wróć do sklepu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Powiadomienia Toast -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Opcjonalne wsparcie WebGL Three.js (gdy dostępna sieć); silnik wbudowany w creator3d.js działa zawsze offline -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="creator3d.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
