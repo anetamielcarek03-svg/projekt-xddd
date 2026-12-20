@@ -9,6 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://anetamielcarek03-svg.github.io/projekt-xddd/#top"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://anetamielcarek03-svg.github.io/projekt-xddd/#blog"}
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Górny pasek ogłoszeniowy -->
@@ -38,6 +48,7 @@
         <a href="#jak-to-dziala">Jak to działa</a>
         <a href="#wydarzenia">Dla wydarzeń</a>
         <a href="#pracownia">Pracownia</a>
+        <a href="#blog">Blog</a>
       </nav>
 
       <div class="header-actions">
@@ -94,7 +105,7 @@
 
         <div class="hero-media reveal">
           <div class="hero-image-frame">
-            <img src="images/hero-decor.jpg" alt="Ręcznie robiona amfora ceramiczna z trawą pampasową i mosiężnym świecznikiem na plincie z trawertynu">
+            <img src="images/hero-decor.jpg" fetchpriority="high" decoding="async" alt="Ręcznie robiona amfora ceramiczna z trawą pampasową i mosiężnym świecznikiem na plincie z trawertynu">
             <div class="hero-floating-card">
               <div class="floating-card-top">
                 <span class="pulse-dot"></span>
@@ -174,7 +185,7 @@
           <!-- Lewa kolumna: Scena 3D -->
           <div class="viewport-column">
             <div class="viewport-card" id="studio3dWrap">
-              <div class="viewport-canvas-host" id="viewportHost" aria-label="Interaktywny podgląd 3D dekoracji"></div>
+              <div class="viewport-canvas-host" id="viewportHost" role="region" aria-label="Interaktywny podgląd 3D dekoracji"></div>
 
               <!-- HUD góra-lewo -->
               <div class="hud-top-left">
@@ -222,25 +233,25 @@
           </div>
 
           <!-- Prawa kolumna: Panel konfiguracji -->
-          <div class="config-panel" aria-label="Panel konfiguracji dekoracji">
-            <div class="config-tabs" role="tablist">
-              <button type="button" class="config-tab active" role="tab" aria-selected="true" data-tab="forma">
+          <section class="config-panel" aria-label="Panel konfiguracji dekoracji">
+            <div class="config-tabs" role="group" aria-label="Etapy konfiguracji">
+              <button type="button" class="config-tab active" aria-pressed="true" data-tab="forma">
                 <span>1</span> Forma
               </button>
-              <button type="button" class="config-tab" role="tab" aria-selected="false" data-tab="material">
+              <button type="button" class="config-tab" aria-pressed="false" data-tab="material">
                 <span>2</span> Materiał
               </button>
-              <button type="button" class="config-tab" role="tab" aria-selected="false" data-tab="dodatki">
+              <button type="button" class="config-tab" aria-pressed="false" data-tab="dodatki">
                 <span>3</span> Dodatki
               </button>
-              <button type="button" class="config-tab" role="tab" aria-selected="false" data-tab="grawer">
+              <button type="button" class="config-tab" aria-pressed="false" data-tab="grawer">
                 <span>4</span> Grawer
               </button>
             </div>
 
             <div class="config-body">
               <!-- Krok 1: Forma i rozmiar -->
-              <div class="tab-pane active" id="pane-forma" role="tabpanel">
+              <div class="tab-pane active" id="pane-forma">
                 <div class="control-group">
                   <div class="control-heading">
                     <h3>Wybierz formę bazową</h3>
@@ -263,7 +274,7 @@
               </div>
 
               <!-- Krok 2: Materiał i kolor -->
-              <div class="tab-pane" id="pane-material" role="tabpanel">
+              <div class="tab-pane" id="pane-material">
                 <div class="control-group">
                   <div class="control-heading">
                     <h3>Surowiec i wykończenie</h3>
@@ -291,7 +302,7 @@
               </div>
 
               <!-- Krok 3: Dodatki i podstawa -->
-              <div class="tab-pane" id="pane-dodatki" role="tabpanel">
+              <div class="tab-pane" id="pane-dodatki">
                 <div class="control-group">
                   <div class="control-heading">
                     <h3>Kompozycja i dodatki 3D</h3>
@@ -315,7 +326,7 @@
               </div>
 
               <!-- Krok 4: Grawer i podsumowanie -->
-              <div class="tab-pane" id="pane-grawer" role="tabpanel">
+              <div class="tab-pane" id="pane-grawer">
                 <div class="control-group">
                   <div class="control-heading">
                     <h3>Mosiężna tabliczka z grawerem</h3>
@@ -362,7 +373,7 @@
                 <button type="button" class="btn btn-primary" id="orderCustomNowBtn">Zamów ten projekt 3D</button>
               </div>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </section>
@@ -419,7 +430,7 @@
 
         <div class="editorial-banner reveal">
           <div class="editorial-banner-img">
-            <img src="images/collection-stilllife.jpg" alt="Kolekcja rzeźbiarskich naczyń z terakoty i porcelany szałwiowej obok szklanego klosza i tacy orzechowej">
+            <img src="images/collection-stilllife.jpg" loading="lazy" decoding="async" alt="Kolekcja rzeźbiarskich naczyń z terakoty i porcelany szałwiowej obok szklanego klosza i tacy orzechowej">
           </div>
           <div class="editorial-banner-copy">
             <p class="eyebrow">Limitowane serie</p>
@@ -435,7 +446,7 @@
     <section class="events-section" id="wydarzenia">
       <div class="container events-grid">
         <div class="events-media reveal">
-          <img src="images/events-table.jpg" alt="Nakrycie stołu weselnego z trawertynowymi misami, świecami stożkowymi w mosiężnych świecznikach i gałązkami eukaliptusa">
+          <img src="images/events-table.jpg" loading="lazy" decoding="async" alt="Nakrycie stołu weselnego z trawertynowymi misami, świecami stożkowymi w mosiężnych świecznikach i gałązkami eukaliptusa">
         </div>
         <div class="events-copy reveal">
           <p class="eyebrow">Wesela · Restauracje · Architekci wnętrz</p>
@@ -493,7 +504,7 @@
           </div>
         </div>
         <div class="studio-media reveal">
-          <img src="images/artisan-studio.jpg" alt="Dłonie ceramiczki kształtującej ryflowany wazon na drewnianym stole w jasnej pracowni">
+          <img src="images/artisan-studio.jpg" loading="lazy" decoding="async" alt="Dłonie ceramiczki kształtującej ryflowany wazon na drewnianym stole w jasnej pracowni">
         </div>
       </div>
     </section>
@@ -508,6 +519,65 @@
         <div class="testimonials-grid" id="testimonialsGrid"></div>
       </div>
     </section>
+
+    <!-- Blog / Poradnik dekoratorski -->
+    <section class="blog-section" id="blog">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+          <ol>
+            <li><a href="#top">Strona główna</a></li>
+            <li aria-current="page">Blog</li>
+          </ol>
+        </nav>
+        <div class="section-header blog-heading reveal">
+          <div>
+            <p class="eyebrow">Dziennik dobrych wnętrz</p>
+            <h2>Inspiracje i sztuka dekorowania</h2>
+            <p class="section-sub">Pomysły, wskazówki i małe rytuały, dzięki którym naturalne materiały i ręcznie tworzone przedmioty pięknie odnajdują się w Twoim domu.</p>
+          </div>
+          <span class="blog-issue">NOTATKI ATELIER · 01—03</span>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card blog-card-featured reveal">
+            <div class="blog-art blog-art-stilllife" aria-hidden="true"><span>FORMA<br>&amp; ŚWIATŁO</span><i></i></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span>STYLIZACJA WNĘTRZ</span><span>6 MIN CZYTANIA</span></div>
+              <h3>Jak stworzyć spokojną kompozycję na komodzie?</h3>
+              <p>Trzymaj się zasady różnej wysokości, powtarzaj naturalne materiały i zostaw odrobinę wolnej przestrzeni. To prosty przepis na dekorację, która nie przytłacza.</p>
+              <details class="blog-more"><summary>Czytaj artykuł <span aria-hidden="true">↗</span></summary>
+                <div class="blog-article-text"><p>Zacznij od jednego głównego przedmiotu — wazonu, lampy lub rzeźbiarskiej misy. To on nada kompozycji rytm. Następnie dodaj niższy element, na przykład niewielką misę, stos książek albo świecznik.</p><p>Łącz przedmioty o różnych fakturach: matową ceramikę, ciepłe drewno i kamień. Jeśli wszystkie dekoracje mają podobną wysokość, aranżacja może wyglądać płasko. Zróżnicowanie skali sprawia, że wzrok naturalnie wędruje po całej kompozycji.</p><p>Na koniec odejmij jeden element. Pusta przestrzeń jest równie ważna jak dekoracje — pozwala każdej formie wybrzmieć.</p></div>
+              </details>
+            </div>
+          </article>
+
+          <article class="blog-card reveal">
+            <div class="blog-art blog-art-material" aria-hidden="true"><span>DOTYK<br>NATURY</span><i></i></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span>MATERIAŁY</span><span>4 MIN CZYTANIA</span></div>
+              <h3>Kamionka, trawertyn i mosiądz — jak je łączyć?</h3>
+              <p>Odkryj, jak zestawiać szlachetne powierzchnie, by uzyskać harmonijny, ponadczasowy efekt.</p>
+              <details class="blog-more"><summary>Czytaj artykuł <span aria-hidden="true">↗</span></summary>
+                <div class="blog-article-text"><p>Kamionka wnosi do wnętrza miękkość i rzemieślniczy charakter. Trawertyn dodaje subtelnego rysunku, a mosiądz wprowadza ciepły, świetlisty akcent.</p><p>Najłatwiej zacząć od neutralnej bazy: beżu, złamanej bieli lub ciepłej szarości. Wybierz jeden materiał dominujący, a pozostałe potraktuj jako uzupełnienie. Powtarzaj metaliczny detal w dwóch miejscach, na przykład w świeczniku i uchwycie, aby spiąć aranżację.</p></div>
+              </details>
+            </div>
+          </article>
+
+          <article class="blog-card reveal">
+            <div class="blog-art blog-art-season" aria-hidden="true"><span>MAŁE<br>RYTUAŁY</span><i></i></div>
+            <div class="blog-card-body">
+              <div class="blog-meta"><span>SEZONOWE INSPIRACJE</span><span>5 MIN CZYTANIA</span></div>
+              <h3>Wiosenne odświeżenie wnętrza bez remontu</h3>
+              <p>Czasem wystarczy zmienić tekstylia, przestawić ulubiony wazon i zaprosić do domu gałązki zieleni.</p>
+              <details class="blog-more"><summary>Czytaj artykuł <span aria-hidden="true">↗</span></summary>
+                <div class="blog-article-text"><p>Wpuść do środka więcej światła: odsłoń okna, zamień ciężkie tkaniny na lżejsze i uporządkuj powierzchnie, na których gromadzą się drobiazgi.</p><p>Wybierz świeżą paletę dodatków — piaskowe beże, delikatną zieleń i naturalne odcienie drewna. Jedna gałązka w wysokim wazonie potrafi stać się mocnym, a jednocześnie bardzo prostym akcentem sezonu.</p><p>Nie musisz kupować wielu nowych rzeczy. Przestaw dekoracje między pomieszczeniami i pozwól, by znane przedmioty zyskały nowy kontekst.</p></div>
+              </details>
+            </div>
+          </article>
+        </div>
+        <p class="blog-note">Inspiracje tworzone z uważnością na przedmioty, materiały i codzienne przestrzenie.</p>
+      </div>
+    </section>
   </main>
 
   <!-- Stopka -->
@@ -519,16 +589,17 @@
         <p class="footer-meta">ul. Kazimierza Wielkiego 48, 30-074 Kraków<br>wt–sob 10:00–18:00 · pracownia@sztukadekoracji.pl</p>
       </div>
       <div>
-        <h4>Nawigacja</h4>
+        <h2>Nawigacja</h2>
         <ul>
           <li><a href="#kreator-3d">Kreator 3D</a></li>
           <li><a href="#kolekcja">Kolekcja</a></li>
           <li><a href="#jak-to-dziala">Jak to działa</a></li>
           <li><a href="#wydarzenia">Dla wydarzeń</a></li>
+          <li><a href="#blog">Blog — inspiracje</a></li>
         </ul>
       </div>
       <div>
-        <h4>Informacje</h4>
+        <h2>Informacje</h2>
         <ul>
           <li><a href="#kreator-3d">Personalizacja i grawer</a></li>
           <li><a href="#jak-to-dziala">Wysyłka i pakowanie</a></li>
@@ -537,7 +608,7 @@
         </ul>
       </div>
       <div>
-        <h4>Dziennik pracowni</h4>
+        <h2>Dziennik pracowni</h2>
         <p class="newsletter-desc">Nowe limitowane formy i sezonowe odcienie raz w miesiącu — bez spamu.</p>
         <form class="newsletter-form" id="newsletterForm">
           <input type="email" placeholder="Twój adres e-mail" required>
@@ -553,7 +624,7 @@
 
   <!-- Szuflada koszyka -->
   <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Koszyk zakupowy" aria-hidden="true">
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Koszyk zakupowy" aria-hidden="true" inert>
     <div class="drawer-header">
       <div>
         <h3>Twój koszyk</h3>

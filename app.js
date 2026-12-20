@@ -292,7 +292,7 @@
     document.querySelectorAll('.config-tab').forEach(t => {
       const active = t.dataset.tab === tabId;
       t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('aria-pressed', String(active));
     });
     document.querySelectorAll('.tab-pane').forEach(p => {
       p.classList.toggle('active', p.id === `pane-${tabId}`);
@@ -658,6 +658,7 @@
     document.getElementById('cartBackdrop').hidden = false;
     document.getElementById('cartDrawer').classList.add('open');
     document.getElementById('cartDrawer').setAttribute('aria-hidden', 'false');
+    document.getElementById('cartDrawer').inert = false;
     document.body.style.overflow = 'hidden';
   }
 
@@ -665,6 +666,7 @@
     document.getElementById('cartBackdrop').hidden = true;
     document.getElementById('cartDrawer').classList.remove('open');
     document.getElementById('cartDrawer').setAttribute('aria-hidden', 'true');
+    document.getElementById('cartDrawer').inert = true;
     document.body.style.overflow = '';
   }
 

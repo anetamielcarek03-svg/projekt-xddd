@@ -9,7 +9,7 @@
   --surface-alt: #E9E2D7;
   --ink: #1E1B17;
   --ink-muted: #5F584F;
-  --ink-light: #877E73;
+  --ink-light: #6F665C;
   --border: rgba(30, 27, 23, 0.11);
   --border-strong: rgba(30, 27, 23, 0.22);
 
@@ -1890,16 +1890,16 @@ section[id] {
 .footer-brand p {
   margin: 0 0 14px;
   font-size: 0.85rem;
-  color: rgba(252, 250, 247, 0.68);
+  color: rgba(252, 250, 247, 0.82);
   max-width: 34ch;
 }
 
 .footer-meta {
   font-size: 0.78rem !important;
-  color: rgba(252, 250, 247, 0.56) !important;
+  color: rgba(252, 250, 247, 0.76) !important;
 }
 
-.site-footer h4 {
+.site-footer h2 {
   font-family: var(--font-sans);
   font-size: 0.74rem;
   font-weight: 600;
@@ -1919,7 +1919,7 @@ section[id] {
 
 .site-footer ul a {
   font-size: 0.86rem;
-  color: rgba(252, 250, 247, 0.68);
+  color: rgba(252, 250, 247, 0.82);
   transition: color 0.2s ease;
 }
 
@@ -2681,3 +2681,50 @@ section[id] {
     aspect-ratio: auto;
   }
 }
+
+
+/* BLOG — inspiracje i poradnik dekoratorski */
+.blog-section { padding: 104px 0 110px; background: #f3f0e9; }
+.blog-heading { align-items: end; margin-bottom: 42px; }
+.blog-heading .section-sub { max-width: 650px; }
+.blog-issue { color: #8a806f; font-size: 10px; letter-spacing: .18em; white-space: nowrap; padding-bottom: 10px; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.blog-card { min-width: 0; background: #fbfaf7; border: 1px solid rgba(75, 65, 50, .10); }
+.blog-art { height: 230px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.blog-art::before, .blog-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; z-index: -1; }
+.blog-art::before { width: 210px; height: 210px; }
+.blog-art::after { width: 150px; height: 150px; }
+.blog-art span { color: rgba(255,255,255,.92); font-family: "Cormorant Garamond", serif; font-size: 30px; line-height: .95; letter-spacing: .12em; text-align: center; }
+.blog-art i { position: absolute; width: 76px; height: 110px; bottom: -27px; right: 18%; border: 1px solid rgba(255,255,255,.55); border-radius: 48% 48% 12% 12%; transform: rotate(12deg); }
+.blog-art-stilllife { background: radial-gradient(ellipse at 50% 80%, #b8a58d 0 12%, transparent 13%), linear-gradient(135deg, #6d7060, #b6a58e 58%, #d7cdbb); }
+.blog-art-material { background: radial-gradient(ellipse at 72% 28%, #d7c8a9 0 12%, transparent 13%), linear-gradient(135deg, #9b927f, #c8bda8 52%, #777766); }
+.blog-art-season { background: radial-gradient(ellipse at 28% 72%, #c4c6a9 0 13%, transparent 14%), linear-gradient(135deg, #777d68, #b4b69c 58%, #d6cdb9); }
+.blog-card-body { padding: 25px 25px 27px; }
+.blog-meta { display: flex; justify-content: space-between; gap: 10px; color: #8c806d; font-size: 9px; letter-spacing: .12em; }
+.blog-card h3 { margin: 15px 0 11px; color: #292820; font-family: "Cormorant Garamond", serif; font-size: 27px; font-weight: 500; line-height: 1.08; }
+.blog-card p { color: #777164; font-size: 13px; line-height: 1.8; }
+.blog-more { margin-top: 20px; border-top: 1px solid #e6e0d5; padding-top: 14px; }
+.blog-more summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; color: #554b3d; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.blog-more summary::-webkit-details-marker { display: none; }
+.blog-more summary span { font-size: 17px; transition: transform .2s ease; }
+.blog-more[open] summary span { transform: rotate(45deg); }
+.blog-article-text { padding-top: 10px; }
+.blog-article-text p { margin: 10px 0; }
+.blog-note { margin: 28px 0 0; color: #8a806f; font-family: "Cormorant Garamond", serif; font-size: 19px; font-style: italic; text-align: center; }
+@media (max-width: 900px) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .blog-card-featured { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .blog-section { padding: 68px 0 72px; } .blog-grid { grid-template-columns: 1fr; gap: 18px; } .blog-card-featured { grid-column: auto; } .blog-art { height: 205px; } .blog-card-body { padding: 22px 20px 24px; } .blog-heading { display: block; } .blog-issue { display: inline-block; margin-top: 12px; } .blog-meta { font-size: 8px; } }
+
+/* Dostępność: ukryte elementy nie są renderowane ani fokusowalne. */
+.tab-pane:not(.active) { display: none; }
+.cart-drawer[inert] { pointer-events: none; }
+
+/* Okruszki nawigacyjne (breadcrumbs) */
+.breadcrumbs { margin: 0 0 26px; font-size: 12px; color: #71695d; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: 9px; }
+.breadcrumbs li + li::before { content: "/"; color: #a69b89; }
+.breadcrumbs a { color: #655b4d; text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumbs a:hover { color: #292820; }
+.breadcrumbs [aria-current="page"] { color: #292820; font-weight: 600; }
+.breadcrumbs a:focus-visible { outline: 2px solid #655b4d; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 600px) { .breadcrumbs { margin-bottom: 20px; } }
